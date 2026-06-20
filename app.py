@@ -82,8 +82,18 @@ def predict_premium(data: UserInput):
     }])
 
     prediction = model.predict(input_df)[0]
+    probabilities = model.predict_proba(input_df)[0]
+    classes = model.classes_
+    class_probabilities = {str(c): float(p) for c, p in zip(classes, probabilities)}
+    confidence = float(max(probabilities))
 
-    return JSONResponse(status_code=200, content={'predicted_category': prediction})
+    return JSONResponse(status_code=200, content={
+        'response': {
+            'predicted_category': prediction,
+            'confidence': confidence,
+            'class_probabilities': class_probabilities
+        }
+    })
 
 
 

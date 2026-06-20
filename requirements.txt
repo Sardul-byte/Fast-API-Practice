@@ -1,0 +1,7 @@
+streamlit
+requests
+pandas
+scikit-learn==1.6.1
+fastapi
+pydantic
+uvicorn
